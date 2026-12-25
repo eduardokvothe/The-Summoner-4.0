@@ -27,7 +27,7 @@ public class ModBlocks {
                     BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_BROWN)
                             .strength(0.35F)
-                            .sound(SoundType.WOOL)
+                            .sound(net.minecraft.world.level.block.Blocks.WHITE_WOOL.defaultBlockState().getSoundType())
                             .noOcclusion()
                             .setId(SUMMONING_LEATHER_KEY)
             )
