@@ -27,7 +27,7 @@ public class VillageLootInjector {
             }
 
             ServerLevel serverLevel = context.getLevel();
-            Vec3 origin = context.getOptionalParameter(LootContextParams.ORIGIN);
+            Vec3 origin = context.getOptional(LootContextParams.ORIGIN);
             if (origin == null) {
                 return;
             }
