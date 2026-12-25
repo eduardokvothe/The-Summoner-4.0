@@ -8,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.sounds.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -27,7 +26,6 @@ public class ModBlocks {
                     BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_BROWN)
                             .strength(0.35F)
-                            .sound(net.minecraft.world.level.block.Blocks.WHITE_WOOL.defaultBlockState().getSoundType())
                             .noOcclusion()
                             .setId(SUMMONING_LEATHER_KEY)
             )
