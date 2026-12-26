@@ -42,7 +42,6 @@ public class DamselModel extends EntityModel<LivingEntityRenderState> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // Cabeça larga de libélula com grandes olhos compostos e mandíbulas cortantes
         PartDefinition head = root.addOrReplaceChild(
                 "head",
                 CubeListBuilder.create()
@@ -83,7 +82,6 @@ public class DamselModel extends EntityModel<LivingEntityRenderState> {
                 PartPose.offsetAndRotation(-1.0F, 1.2F, -1.8F, -0.25F, 0.0F, -0.25F)
         );
 
-        // Tórax iridescente turquesa e púrpura + patas dobradas
         PartDefinition thorax = root.addOrReplaceChild(
                 "thorax",
                 CubeListBuilder.create()
@@ -100,7 +98,6 @@ public class DamselModel extends EntityModel<LivingEntityRenderState> {
                 PartPose.offsetAndRotation(0.0F, 1.8F, -0.4F, 0.25F, 0.0F, 0.0F)
         );
 
-        // 4 asas longas membranosas de libélula
         root.addOrReplaceChild(
                 "forewing_left",
                 CubeListBuilder.create()
@@ -133,7 +130,6 @@ public class DamselModel extends EntityModel<LivingEntityRenderState> {
                 PartPose.offsetAndRotation(-1.8F, 16.1F, 0.5F, 0.0F, 0.14F, -0.06F)
         );
 
-        // Abdômen longo articulado em 3 segmentos
         PartDefinition tail1 = root.addOrReplaceChild(
                 "tail_1",
                 CubeListBuilder.create()
@@ -167,12 +163,10 @@ public class DamselModel extends EntityModel<LivingEntityRenderState> {
         this.head.yRot = state.yRot * ((float) Math.PI / 180.0F) * 0.65F;
         this.head.xRot = state.xRot * ((float) Math.PI / 180.0F) * 0.65F;
 
-        // Mandíbulas cortantes
         float jawSnap = Mth.sin(state.ageInTicks * 0.35F) * 0.18F;
         this.leftJaw.zRot = 0.25F - jawSnap;
         this.rightJaw.zRot = -0.25F + jawSnap;
 
-        // Batimento rápido das 4 asas em contrafase (típico de libélula)
         float foreBeat = Mth.sin(state.ageInTicks * 1.45F) * 0.52F;
         float hindBeat = Mth.sin(state.ageInTicks * 1.45F + 1.2F) * 0.48F;
 
@@ -181,10 +175,6 @@ public class DamselModel extends EntityModel<LivingEntityRenderState> {
         this.hindwingLeft.zRot = 0.06F + hindBeat;
         this.hindwingRight.zRot = -0.06F - hindBeat;
 
-        // Ondulação elegante da cauda segmentada
-        float wave = Mth.sin(state.ageInTicks * 0.18F) * 0.09F;
-        this.tail1.xRot = -0.06F + wave;
-        this.tail2.xRot = -0.05F + Mth.sin(state.ageInTicks * 0.18F - 0.7F) * 0.11F;
-        this.tail3.xRot = -0.04F + Mth.sin(state.ageInTicks * 0.18F - 1.4F) * 0.13F;
+        float wave = Mth.sin(state.ageInTicks * 0.18F) * 0
+            }
     }
-}
