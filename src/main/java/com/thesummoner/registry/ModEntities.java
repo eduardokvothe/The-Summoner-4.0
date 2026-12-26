@@ -50,7 +50,8 @@ public class ModEntities {
             BuiltInRegistries.ENTITY_TYPE,
             SALAMANDER_ID,
             EntityType.Builder.of(SalamanderEntity::new, MobCategory.CREATURE)
-                    .sized(0.55F, 0.65F)
+                    .sized(0.65F, 0.45F)
+                    .eyeHeight(0.3F)
                     .fireImmune()
                     .build(SALAMANDER_KEY)
     );
@@ -65,7 +66,8 @@ public class ModEntities {
             BuiltInRegistries.ENTITY_TYPE,
             IMP_DEMON_ID,
             EntityType.Builder.of(SalamanderEntity::new, MobCategory.CREATURE)
-                    .sized(0.55F, 0.65F)
+                    .sized(0.65F, 0.45F)
+                    .eyeHeight(0.3F)
                     .fireImmune()
                     .build(IMP_DEMON_KEY)
     );
@@ -82,10 +84,14 @@ public class ModEntities {
         ether("kappa", 0.9F, 1.0F);
         ether("baku", 0.9F, 0.9F);
         ether("coatl", 1.1F, 0.9F);
-        ether("enfield", 0.8F, 1.3F);
-        ether("canid", 0.8F, 1.2F);
-        ether("vulpid", 0.7F, 1.1F);
-        ether("golem", 1.1F, 2.2F);
+        ether("enfield", 0.8F, 1.1F);
+        ether("canid", 1.0F, 1.3F);
+        ether("vulpid", 0.7F, 0.9F);
+        ether("golem", 1.2F, 2.2F);
+        ether("gorgon", 0.8F, 1.6F);
+        ether("gryphon", 1.6F, 1.8F);
+        ether("wyvern", 2.0F, 2.4F);
+        ether("phoenix", 0.9F, 1.3F);
     }
 
     private static void ether(String name, float width, float height) {
@@ -104,9 +110,18 @@ public class ModEntities {
                     EtherDemonEntity.createAttributes(DemonSpeciesRegistry.getById(species).demonClass()));
             SpawnPlacements.register(type, SpawnPlacementTypes.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PathfinderMob::checkMobSpawnRules);
-            BiomeModifications.addSpawn(
-                    BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_JUNGLE)),
-                    MobCategory.CREATURE, type, 2, 1, 1);
+            // Os demonios grandes e raros aparecem longe das florestas comuns.
+            var biomes = switch (species) {
+                case "the_summoner:gryphon", "the_summoner:wyvern", "the_summoner:gorgon" ->
+                        BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN);
+                case "the_summoner:phoenix" -> BiomeSelectors.tag(BiomeTags.IS_BADLANDS);
+                default -> BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_JUNGLE));
+            };
+            int weight = switch (species) {
+                case "the_summoner:gryphon", "the_summoner:wyvern", "the_summoner:gorgon", "the_summoner:phoenix" -> 1;
+                default -> 2;
+            };
+            BiomeModifications.addSpawn(biomes, MobCategory.CREATURE, type, weight, 1, 1);
         });
 
         FabricDefaultAttributeRegistry.register(LESSER_MITE, LesserMiteEntity.createAttributes());

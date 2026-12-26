@@ -5,10 +5,8 @@ import com.thesummoner.client.ClientSummonerCache;
 import com.thesummoner.client.gui.SummonerGrimoireScreen;
 import com.thesummoner.client.gui.RuneWheelScreen;
 import com.thesummoner.client.renderer.DemonRenderer;
-import com.thesummoner.client.renderer.EtherDemonRenderer;
 import com.thesummoner.entity.SalamanderEntity;
 import com.thesummoner.client.renderer.LesserMiteRenderer;
-import com.thesummoner.client.renderer.SalamanderRenderer;
 import com.thesummoner.network.RequestSyncProfilePayload;
 import com.thesummoner.network.SyncSummonerProfilePayload;
 import com.thesummoner.registry.ModEntities;
@@ -45,10 +43,7 @@ public class TheSummonerClient implements ClientModInitializer {
     public void onInitializeClient() {
         ModEntities.ETHER_DEMONS.forEach((species, type) -> {
             String name = species.substring(species.indexOf(':') + 1);
-            float size = type.getHeight() / 1.8F;
-            TheSummonerClient.<SalamanderEntity>registerRenderer(type, context -> DemonRenderer.has(name)
-                    ? new DemonRenderer(context, name)
-                    : new EtherDemonRenderer(context, name, size));
+            TheSummonerClient.<SalamanderEntity>registerRenderer(type, context -> new DemonRenderer(context, name));
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -60,8 +55,8 @@ public class TheSummonerClient implements ClientModInitializer {
         });
 
         registerRenderer(ModEntities.LESSER_MITE, LesserMiteRenderer::new);
-        registerRenderer(ModEntities.SALAMANDER, SalamanderRenderer::new);
-        registerRenderer(ModEntities.IMP_DEMON, SalamanderRenderer::new);
+        registerRenderer(ModEntities.SALAMANDER, context -> new DemonRenderer(context, "salamander"));
+        registerRenderer(ModEntities.IMP_DEMON, context -> new DemonRenderer(context, "salamander"));
 
         ClientPlayNetworking.registerGlobalReceiver(SyncSummonerProfilePayload.TYPE, (payload, context) ->
                 context.client().execute(() -> ClientSummonerCache.update(payload)));

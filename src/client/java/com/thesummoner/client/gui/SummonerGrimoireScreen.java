@@ -99,14 +99,14 @@ public class SummonerGrimoireScreen extends Screen {
             List<DemonEntry> entries = DemonSpeciesRegistry.getAll();
             int gridX = left + 12;
             int gridY = top + 58;
-            int cardW = 44;
-            int cardH = 34;
-            int gap = 4;
+            int cardW = 35;
+            int cardH = 33;
+            int gap = 3;
 
             for (int i = 0; i < entries.size(); i++) {
                 final int idx = i;
-                int col = i % 4;
-                int row = i / 4;
+                int col = i % 5;
+                int row = i / 5;
                 int bx = gridX + col * (cardW + gap);
                 int by = gridY + row * (cardH + gap);
 
@@ -404,17 +404,17 @@ public class SummonerGrimoireScreen extends Screen {
 
         int gridX = left + 12;
         int gridY = contentTop + 12;
-        int cardW = 44;
-        int cardH = 34;
-        int gap = 4;
+        int cardW = 35;
+        int cardH = 33;
+        int gap = 3;
 
         for (int i = 0; i < entries.size(); i++) {
             DemonEntry entry = entries.get(i);
             boolean discovered = ClientSummonerCache.isDiscovered(entry.id());
             boolean selected = (i == selectedDexIndex);
 
-            int col = i % 4;
-            int row = i / 4;
+            int col = i % 5;
+            int row = i / 5;
             int cx = gridX + col * (cardW + gap);
             int cy = gridY + row * (cardH + gap);
             boolean hovered = mouseX >= cx && mouseX < cx + cardW && mouseY >= cy && mouseY < cy + cardH;
@@ -436,10 +436,6 @@ public class SummonerGrimoireScreen extends Screen {
             );
         }
 
-        guiGraphics.text(this.font, "§7Clique em um card para", left + 14, gridY + 80, 0xFF9CA3AF, false);
-        guiGraphics.text(this.font, "§7inspecionar a espécie.", left + 14, gridY + 90, 0xFF9CA3AF, false);
-        guiGraphics.text(this.font, "§8■ Preto = Não encontrado", left + 14, gridY + 106, 0xFF6B7280, false);
-        guiGraphics.text(this.font, "§a■ Colorido = Catalogado", left + 14, gridY + 116, 0xFF34D399, false);
 
         int detailX = left + 206;
         int detailY = contentTop + 12;

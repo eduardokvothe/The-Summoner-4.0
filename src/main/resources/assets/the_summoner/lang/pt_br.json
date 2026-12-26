@@ -22,5 +22,9 @@
   "entity.the_summoner.enfield": "Enfield",
   "entity.the_summoner.canid": "Canídeo",
   "entity.the_summoner.vulpid": "Vulpídeo",
-  "entity.the_summoner.golem": "Golem"
+  "entity.the_summoner.golem": "Golem",
+  "entity.the_summoner.gorgon": "Górgona",
+  "entity.the_summoner.gryphon": "Grifo",
+  "entity.the_summoner.wyvern": "Wyvern",
+  "entity.the_summoner.phoenix": "Fênix"
 }

@@ -90,7 +90,7 @@ public class DemonSpeciesRegistry {
                 Map.of('B', 0xFF0284C7, 'C', 0xFF38BDF8, 'W', 0xFFE0F2FE, 'D', 0xFF0F172A),
                 new String[]{"................", ".......CC.......", "......CWWC......", ".....CWWWWC.....", ".....CWDDWC.....", ".....CWWWWC.....", "......BWWB......", "......BCCB......", ".......BB.......", ".......CC.......", "........B.......", "................", "................", "................", "................", "................"}));
 
-        register(new DemonEntry("the_summoner:lavellan", 6, "Lavellan", 1, "Veneno", "Florestas", "Roedor ágil de presas peçonhentas.",
+        register(new DemonEntry("the_summoner:lavellan", 6, "Lavellan", 2, "Veneno", "Florestas", "Roedor ágil de presas peçonhentas.",
                 List.of(new DemonAttack("Mordida Peçonhenta", 1, "Habilidade", "Envenena o alvo.")),
                 Map.of('G', 0xFF64748B, 'L', 0xFF94A3B8, 'P', 0xFF84CC16, 'R', 0xFFEF4444),
                 new String[]{"................", "....GG....GG....", "....GLGGGGGLG...", "....GRGGGGGRG...", ".....GLLLLLG....", ".....GPGGPG.....", "....GGGGGGGGG...", "...GGGGGGGGGGG..", "....GG.....GG...", "................", "................", "................", "................", "................", "................", "................"}));
@@ -105,12 +105,12 @@ public class DemonSpeciesRegistry {
                 Map.of('G', 0xFF15803D, 'L', 0xFF22C55E, 'C', 0xFF38BDF8, 'Y', 0xFFFACC15),
                 new String[]{"................", ".....CCCCCC.....", "....GGGGGGGG....", "....GYGLLGYG....", "....GGYYYYGG....", ".....GGGGGG.....", "...GGGGGGGGGG...", "..GG.GGGGGG.GG..", "..G..GGGGGG..G..", ".....GG..GG.....", "....GG....GG....", "................", "................", "................", "................", "................"}));
 
-        register(new DemonEntry("the_summoner:baku", 9, "Baku", 2, "Terra e Sonhos", "Florestas", "Demônio robusto de tromba e presas.",
+        register(new DemonEntry("the_summoner:baku", 9, "Baku", 3, "Terra e Sonhos", "Florestas", "Demônio robusto de tromba e presas.",
                 List.of(new DemonAttack("Devorador de Pesadelos", 1, "Habilidade", "Remove veneno, fraqueza e cegueira.")),
                 Map.of('O', 0xFFEA580C, 'K', 0xFF1C1917, 'W', 0xFFFAFAF9, 'Y', 0xFFF59E0B),
                 new String[]{"................", "....OOOOOOOO....", "...OOKOOOOOOK...", "..WOOOOOOOOOOW..", "..W.OOOOOOOO.W..", "....OOOKKOOO....", "...OOOOOOOOOO...", "..OOKOOOOOOKOO..", "..OO..OOOO..OO..", "..KK..OOOO..KK..", "................", "................", "................", "................", "................", "................"}));
 
-        register(new DemonEntry("the_summoner:coatl", 10, "Coatl", 3, "Selva e Vento", "Selvas", "Serpente coberta de plumas.",
+        register(new DemonEntry("the_summoner:coatl", 10, "Coatl", 4, "Selva e Vento", "Selvas", "Serpente coberta de plumas.",
                 List.of(new DemonAttack("Emboscada Emplumada", 1, "Habilidade", "Envenena o alvo.")),
                 Map.of('E', 0xFF10B981, 'Y', 0xFFFACC15, 'C', 0xFF06B6D4, 'R', 0xFFEF4444),
                 new String[]{"................", ".....YYYYYY.....", "....CEEEEEEC....", "....CEREEERC....", ".....CEEEEC.....", "......YYYY......", ".....CEEEEC.....", "....CEEEEEEC....", "...CEEE..EEEC...", "..CEEE....EEEC..", "...YYY....YYY...", "................", "................", "................", "................", "................"}));
@@ -120,15 +120,83 @@ public class DemonSpeciesRegistry {
                 Map.of('O', 0xFFDC2626, 'Y', 0xFFFBBF24, 'G', 0xFF475569, 'W', 0xFFF8FAFC),
                 new String[]{"................", "...OO......OO...", "...OWO....OWO...", "....OOOOOOOO....", "....OYOOOOYO....", ".....OOWWOO.....", "....GGGGGGGG....", "...GGGGGGGGGG...", "..YY.GGGGGG.YY..", "..YY..GG..GG..YY", "................", "................", "................", "................", "................", "................"}));
 
-        register(new DemonEntry("the_summoner:canid", 12, "Canídeo", 4, "Sombra", "Planícies", "Sabujo negro rastreador.",
-                List.of(new DemonAttack("Faro de Caçador", 1, "Habilidade", "Revela inimigos e enfraquece o alvo.")),
-                Map.of('K', 0xFF0F172A, 'G', 0xFF334155, 'R', 0xFFEF4444, 'W', 0xFFE2E8F0),
-                new String[]{"................", "..KK........KK..", "..KGK......KGK..", "...KGGGGGGGGK...", "...KGRGGGGGRK...", "....KGGGGGGK....", "....KWKWWKWK....", "...KGGGGGGGGK...", "..KKGGGGGGGGKK..", "..K..KGGGGK..K..", ".....KK..KK.....", "................", "................", "................", "................", "................"}));
+        register(new DemonEntry(
+                "the_summoner:canid",
+                12,
+                "Canídeo",
+                3,
+                "Sombra",
+                "Planícies Sombrias do Éter",
+                "Sabujo demoníaco musculoso de pelagem negra e presas luminosas. Um predador implacável usado por Invocadores de elite.",
+                List.of(
+                        new DemonAttack("Mordida Sombria", 1, "Corpo-a-Corpo • Alto Dano", "Abocanha o alvo com mandíbulas reforçadas pelo Éter."),
+                        new DemonAttack("Uivo do Abismo", 3, "Controle • Medo", "Atordoa e enfraquece inimigos ao redor."),
+                        new DemonAttack("Passo das Trevas", 5, "Mobilidade • Sombra", "Teleporta-se através das sombras para flanquear o inimigo.")
+                ),
+                Map.of(
+                        'K', 0xFF1E293B,
+                        'G', 0xFF334155,
+                        'R', 0xFFEF4444,
+                        'W', 0xFFE2E8F0
+                ),
+                new String[]{
+                        "................",
+                        "..KK........KK..",
+                        "..KGK......KGK..",
+                        "...KGGGGGGGGK...",
+                        "...KGRGGGGGRK...",
+                        "....KGGGGGGK....",
+                        "....KWKWWKWK....",
+                        "...KGGGGGGGGK...",
+                        "..KKGGGGGGGGKK..",
+                        "..K..KGGGGK..K..",
+                        ".....KK..KK.....",
+                        "................",
+                        "................",
+                        "................",
+                        "................",
+                        "................"
+                }
+        ));
 
-        register(new DemonEntry("the_summoner:vulpid", 13, "Vulpídeo", 4, "Éter e Ilusão", "Florestas", "Raposa de três caudas.",
-                List.of(new DemonAttack("Chama Etérea", 1, "Habilidade", "Lança fogo e dá Velocidade.")),
-                Map.of('O', 0xFFEA580C, 'W', 0xFFFFFBEB, 'P', 0xFFA855F7, 'Y', 0xFFFACC15),
-                new String[]{"................", "...OO......OO...", "...OWO....OWO...", "....OOOOOOOO....", "....OPOOOOPO....", ".....OOWWOO.....", "....OOOOOOOO....", "...OOOOOOOOOOW..", "..PP.OOOOOO.WW..", "..PP..OO..OO.W..", "................", "................", "................", "................", "................", "................"}));
+        register(new DemonEntry(
+                "the_summoner:vulpid",
+                13,
+                "Vulpídeo",
+                2,
+                "Éter & Ilusão",
+                "Florestas Crepusculares",
+                "Criatura vulpina de pelagem prateada e múltiplas caudas etéreas, famosa por sua velocidade e sentidos aguçados.",
+                List.of(
+                        new DemonAttack("Avanço Fantasma", 1, "Corpo-a-Corpo • Veloz", "Salta rapidamente sobre o alvo com reflexos etéreos."),
+                        new DemonAttack("Véu Ilusório", 2, "Suporte • Furtividade", "Dificulta que inimigos mirem no Invocador."),
+                        new DemonAttack("Chama Fátua", 4, "Distância • Éter", "Lança esferas azuladas que perseguem o oponente.")
+                ),
+                Map.of(
+                        'S', 0xFFCBD5E1,
+                        'W', 0xFFF8FAFC,
+                        'P', 0xFFA855F7,
+                        'D', 0xFF64748B
+                ),
+                new String[]{
+                        "................",
+                        "...SS......SS...",
+                        "...SWS....SWS...",
+                        "....SWWWWWWS....",
+                        "....SWPWWPWS....",
+                        ".....SWWWWS.....",
+                        "......SWWS......",
+                        ".....SSSSSS.....",
+                        "....SSSSSSSS....",
+                        "...DSSSSSSSSWW..",
+                        "....SS....SSWW..",
+                        "................",
+                        "................",
+                        "................",
+                        "................",
+                        "................"
+                }
+        ));
 
         register(new DemonEntry(
                 "the_summoner:salamander",
@@ -171,87 +239,14 @@ public class DemonSpeciesRegistry {
                 }
         ));
 
-        register(new DemonEntry(
-                "the_summoner:vulpid",
-                3,
-                "Vulpid",
-                2,
-                "Éter & Ilusão",
-                "Florestas Crepusculares",
-                "Criatura vulpina de pelagem prateada e múltiplas caudas etéreas, famosa por sua velocidade e sentidos aguçados.",
-                List.of(
-                        new DemonAttack("Avanço Fantasma", 1, "Corpo-a-Corpo • Veloz", "Salta rapidamente sobre o alvo com reflexos etéreos."),
-                        new DemonAttack("Véu Ilusório", 2, "Suporte • Furtividade", "Dificulta que inimigos mirem no Invocador."),
-                        new DemonAttack("Chama Fátua", 4, "Distância • Éter", "Lança esferas azuladas que perseguem o oponente.")
-                ),
-                Map.of(
-                        'S', 0xFFCBD5E1,
-                        'W', 0xFFF8FAFC,
-                        'P', 0xFFA855F7,
-                        'D', 0xFF64748B
-                ),
-                new String[]{
-                        "................",
-                        "...SS......SS...",
-                        "...SWS....SWS...",
-                        "....SWWWWWWS....",
-                        "....SWPWWPWS....",
-                        ".....SWWWWS.....",
-                        "......SWWS......",
-                        ".....SSSSSS.....",
-                        "....SSSSSSSS....",
-                        "...DSSSSSSSSWW..",
-                        "....SS....SSWW..",
-                        "................",
-                        "................",
-                        "................",
-                        "................",
-                        "................"
-                }
-        ));
-
-        register(new DemonEntry(
-                "the_summoner:canid",
-                4,
-                "Canid",
-                3,
-                "Sombra",
-                "Planícies Sombrias do Éter",
-                "Sabujo demoníaco musculoso de pelagem negra e presas luminosas. Um predador implacável usado por Invocadores de elite.",
-                List.of(
-                        new DemonAttack("Mordida Sombria", 1, "Corpo-a-Corpo • Alto Dano", "Abocanha o alvo com mandíbulas reforçadas pelo Éter."),
-                        new DemonAttack("Uivo do Abismo", 3, "Controle • Medo", "Atordoa e enfraquece inimigos ao redor."),
-                        new DemonAttack("Passo das Trevas", 5, "Mobilidade • Sombra", "Teleporta-se através das sombras para flanquear o inimigo.")
-                ),
-                Map.of(
-                        'K', 0xFF1E293B,
-                        'G', 0xFF334155,
-                        'R', 0xFFEF4444,
-                        'W', 0xFFE2E8F0
-                ),
-                new String[]{
-                        "................",
-                        "..KK........KK..",
-                        "..KGK......KGK..",
-                        "...KGGGGGGGGK...",
-                        "...KGRGGGGGRK...",
-                        "....KGGGGGGK....",
-                        "....KWKWWKWK....",
-                        "...KGGGGGGGGK...",
-                        "..KKGGGGGGGGKK..",
-                        "..K..KGGGGK..K..",
-                        ".....KK..KK.....",
-                        "................",
-                        "................",
-                        "................",
-                        "................",
-                        "................"
-                }
-        ));
+        register(new DemonEntry("the_summoner:golem", 15, "Golem", 5, "Rocha", "Montanhas", "Colosso de rocha.",
+                List.of(new DemonAttack("Punho Sísmico", 1, "Habilidade", "Arremessa o alvo.")),
+                Map.of('S', 0xFF64748B, 'L', 0xFF94A3B8, 'D', 0xFF334155, 'K', 0xFF090D16),
+                new String[]{"................", "....SSSSSSSS....", "...SLLLLLLLLS...", "...SLKKLLKKLS...", "...SLLLLLLLLS...", "..DDSSSSSSSSDD..", ".DDDSSSSSSSSDDD.", ".DDDSSSSSSSSDDD.", ".DD..SSSSSS..DD.", ".....SS..SS.....", "....DDD..DDD....", "................", "................", "................", "................", "................"}));
 
         register(new DemonEntry(
                 "the_summoner:gorgon",
-                5,
+                16,
                 "Górgona",
                 3,
                 "Veneno & Terra",
@@ -290,7 +285,7 @@ public class DemonSpeciesRegistry {
 
         register(new DemonEntry(
                 "the_summoner:gryphon",
-                6,
+                17,
                 "Grifo",
                 4,
                 "Vento & Tempestade",
@@ -329,7 +324,7 @@ public class DemonSpeciesRegistry {
 
         register(new DemonEntry(
                 "the_summoner:wyvern",
-                7,
+                18,
                 "Serpe (Wyvern)",
                 4,
                 "Fogo & Ácido",
@@ -368,7 +363,7 @@ public class DemonSpeciesRegistry {
 
         register(new DemonEntry(
                 "the_summoner:phoenix",
-                8,
+                19,
                 "Fênix",
                 5,
                 "Chama Primordial",
@@ -404,11 +399,6 @@ public class DemonSpeciesRegistry {
                         "................"
                 }
         ));
-        register(new DemonEntry("the_summoner:golem", 15, "Golem", 5, "Rocha", "Montanhas", "Colosso de rocha.",
-                List.of(new DemonAttack("Punho Sísmico", 1, "Habilidade", "Arremessa o alvo.")),
-                Map.of('S', 0xFF64748B, 'L', 0xFF94A3B8, 'D', 0xFF334155, 'K', 0xFF090D16),
-                new String[]{"................", "....SSSSSSSS....", "...SLLLLLLLLS...", "...SLKKLLKKLS...", "...SLLLLLLLLS...", "..DDSSSSSSSSDD..", ".DDDSSSSSSSSDDD.", ".DDDSSSSSSSSDDD.", ".DD..SSSSSS..DD.", ".....SS..SS.....", "....DDD..DDD....", "................", "................", "................", "................", "................"}));
-
     }
 
     private static void register(DemonEntry entry) {

@@ -26,7 +26,7 @@ public class EtherDemonEntity extends SalamanderEntity {
     public EtherDemonEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         if (isFlyer()) {
-            // Donzela e Fogo-Fatuo pairam; Escaravelho e Pyrausta pousam quando ficam parados.
+            // Donzela e Fogo-Fatuo pairam; os outros voadores pousam quando ficam parados.
             boolean hovers = kind().equals("damsel") || kind().equals("will_o_the_wisp");
             this.moveControl = new FlyingMoveControl(this, 20, hovers);
         }
@@ -34,7 +34,7 @@ public class EtherDemonEntity extends SalamanderEntity {
 
     private boolean isFlyer() {
         return switch (kind()) {
-            case "scarab_mite", "damsel", "pyrausta", "will_o_the_wisp" -> true;
+            case "scarab_mite", "damsel", "pyrausta", "will_o_the_wisp", "gryphon", "wyvern", "phoenix" -> true;
             default -> false;
         };
     }
@@ -69,17 +69,20 @@ public class EtherDemonEntity extends SalamanderEntity {
 
     @Override
     public boolean fireImmune() {
-        return false;
+        return kind().equals("phoenix");
     }
 
     @Override
     protected boolean canShootFlames() {
-        return kind().equals("vulpid") || kind().equals("pyrausta");
+        return switch (kind()) {
+            case "vulpid", "pyrausta", "wyvern", "phoenix" -> true;
+            default -> false;
+        };
     }
 
     @Override
     protected boolean hasFlameParticles() {
-        return kind().equals("will_o_the_wisp");
+        return kind().equals("will_o_the_wisp") || kind().equals("phoenix");
     }
 
     @Override
@@ -135,10 +138,14 @@ public class EtherDemonEntity extends SalamanderEntity {
                     living.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
                     living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
                 }
-                case "damsel", "lavellan", "coatl" -> living.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
+                case "damsel", "lavellan", "coatl", "wyvern" -> living.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
                 case "will_o_the_wisp" -> living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
+                case "gorgon" -> {
+                    living.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
+                    living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
+                }
                 case "canid" -> living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
-                case "jackalope", "baku", "golem" -> {
+                case "jackalope", "baku", "golem", "gryphon" -> {
                     Vec3 push = living.position().subtract(this.position()).normalize().scale(0.85D);
                     living.push(push.x, 0.32D, push.z);
                 }
