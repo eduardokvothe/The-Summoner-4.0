@@ -46,6 +46,8 @@ public class TheSummonerClient implements ClientModInitializer {
             String name = species.substring(species.indexOf(':') + 1);
             float size = type.getHeight() / 1.8F;
             TheSummonerClient.<SalamanderEntity>registerRenderer(type, context -> new EtherDemonRenderer(context, name, size));
+            EntityModelLayerRegistry.registerModelLayer(SalamanderModel.LAYER_LOCATION, SalamanderModel::createBodyLayer);
+            EntityRenderers.register(ModEntities.SALAMANDER, SalamanderRenderer::new);
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
