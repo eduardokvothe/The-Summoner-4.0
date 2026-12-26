@@ -26,5 +26,8 @@
   "entity.the_summoner.gorgon": "Gorgon",
   "entity.the_summoner.gryphon": "Gryphon",
   "entity.the_summoner.wyvern": "Wyvern",
-  "entity.the_summoner.phoenix": "Phoenix"
+  "entity.the_summoner.phoenix": "Phoenix",
+  "entity.the_summoner.orc_warrior": "Orc Warrior",
+  "entity.the_summoner.orc_archer": "Orc Archer",
+  "entity.the_summoner.orc_shaman": "Orc Shaman"
 }

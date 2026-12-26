@@ -26,5 +26,8 @@
   "entity.the_summoner.gorgon": "Górgona",
   "entity.the_summoner.gryphon": "Grifo",
   "entity.the_summoner.wyvern": "Wyvern",
-  "entity.the_summoner.phoenix": "Fênix"
+  "entity.the_summoner.phoenix": "Fênix",
+  "entity.the_summoner.orc_warrior": "Orc Guerreiro",
+  "entity.the_summoner.orc_archer": "Orc Arqueiro",
+  "entity.the_summoner.orc_shaman": "Xamã Orc"
 }

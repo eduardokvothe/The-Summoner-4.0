@@ -1,5 +1,6 @@
 package com.thesummoner.entity;
 
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,6 +22,9 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,6 +37,10 @@ public class SalamanderEntity extends PathfinderMob implements SummonableDemon {
     private UUID ownerUUID;
     private boolean staying = false;
     private int flameCooldown = 0;
+    // Vinculo com um Orc (nulo = demonio selvagem ou do jogador).
+    @Nullable
+    private UUID orcMasterUUID;
+    private int fadeTicks = 0;
 
     public SalamanderEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -48,7 +56,10 @@ public class SalamanderEntity extends PathfinderMob implements SummonableDemon {
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
 
+        this.goalSelector.addGoal(3, new FollowOrcGoal(this));
+
         this.targetSelector.addGoal(1, new DefendSummonerGoal(this));
+        this.targetSelector.addGoal(1, new DefendOrcGoal(this));
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
     }
 
@@ -109,6 +120,46 @@ public class SalamanderEntity extends PathfinderMob implements SummonableDemon {
         this.staying = staying;
     }
 
+    public void bindToOrc(UUID orcUUID) {
+        this.orcMasterUUID = orcUUID;
+    }
+
+    public boolean isOrcBound() {
+        return this.orcMasterUUID != null;
+    }
+
+    /** O Orc morreu: o demonio fica solto por 60 segundos e depois volta ao Eter. */
+    public void releaseFromOrc() {
+        this.orcMasterUUID = null;
+        this.fadeTicks = 1200;
+        this.setTarget(null);
+    }
+
+    @Nullable
+    public OrcEntity getOrcMaster() {
+        if (this.orcMasterUUID != null && this.level() instanceof ServerLevel serverLevel
+                && serverLevel.getEntity(this.orcMasterUUID) instanceof OrcEntity orc) {
+            return orc;
+        }
+        return null;
+    }
+
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("FadeTicks", this.fadeTicks);
+        if (this.orcMasterUUID != null) {
+            output.store("OrcMaster", UUIDUtil.CODEC, this.orcMasterUUID);
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.fadeTicks = input.getIntOr("FadeTicks", 0);
+        this.orcMasterUUID = input.read("OrcMaster", UUIDUtil.CODEC).orElse(null);
+    }
+
     protected boolean canShootFlames() {
         return true;
     }
@@ -120,6 +171,13 @@ public class SalamanderEntity extends PathfinderMob implements SummonableDemon {
     @Override
     public void tick() {
         super.tick();
+        if (this.fadeTicks > 0 && this.ownerUUID == null && this.level() instanceof ServerLevel fading) {
+            if (--this.fadeTicks == 0) {
+                fading.sendParticles(ParticleTypes.PORTAL, this.getX(), this.getY() + 0.5D, this.getZ(), 40, 0.4D, 0.4D, 0.4D, 0.2D);
+                this.discard();
+                return;
+            }
+        }
         if (this.flameCooldown > 0) {
             this.flameCooldown--;
         }
@@ -150,7 +208,7 @@ public class SalamanderEntity extends PathfinderMob implements SummonableDemon {
     }
 
     public boolean removeWhenFarAway(double distanceSquared) {
-        return !this.isTamed();
+        return !this.isTamed() && !this.isOrcBound();
     }
 
     @Override
@@ -161,6 +219,17 @@ public class SalamanderEntity extends PathfinderMob implements SummonableDemon {
         if (this.ownerUUID != null && source.getEntity() instanceof SummonableDemon ally
                 && this.ownerUUID.equals(ally.getOwnerUUID())) {
             return false;
+        }
+        if (this.orcMasterUUID != null) {
+            Entity attacker = source.getEntity();
+            if (attacker instanceof OrcEntity || attacker instanceof SalamanderEntity other && other.isOrcBound()) {
+                return false;
+            }
+            // Ferir o demonio enfurece o Orc ligado a ele.
+            OrcEntity master = getOrcMaster();
+            if (master != null && attacker instanceof LivingEntity living) {
+                master.setLastHurtByMob(living);
+            }
         }
         return super.hurtServer(level, source, amount);
     }
@@ -250,6 +319,60 @@ public class SalamanderEntity extends PathfinderMob implements SummonableDemon {
             } else {
                 salamander.getNavigation().moveTo(owner, speedModifier);
             }
+        }
+    }
+
+    private static class FollowOrcGoal extends Goal {
+        private final SalamanderEntity demon;
+
+        FollowOrcGoal(SalamanderEntity demon) {
+            this.demon = demon;
+            this.setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            OrcEntity orc = demon.getOrcMaster();
+            return orc != null && demon.getTarget() == null && demon.distanceToSqr(orc) > 12.0D;
+        }
+
+        @Override
+        public void tick() {
+            OrcEntity orc = demon.getOrcMaster();
+            if (orc == null) return;
+            if (demon.distanceToSqr(orc) > 400.0D) {
+                demon.teleportTo(orc.getX() + 1.0D, orc.getY(), orc.getZ() + 1.0D);
+                demon.getNavigation().stop();
+            } else {
+                demon.getNavigation().moveTo(orc, 1.1D);
+            }
+        }
+    }
+
+    private static class DefendOrcGoal extends Goal {
+        private final SalamanderEntity demon;
+        @Nullable
+        private LivingEntity target;
+
+        DefendOrcGoal(SalamanderEntity demon) {
+            this.demon = demon;
+            this.setFlags(EnumSet.of(Flag.TARGET));
+        }
+
+        @Override
+        public boolean canUse() {
+            OrcEntity orc = demon.getOrcMaster();
+            if (orc == null) return false;
+            LivingEntity enemy = orc.getTarget() != null ? orc.getTarget() : orc.getLastHurtByMob();
+            if (enemy == null || !enemy.isAlive() || enemy == demon || enemy == orc) return false;
+            this.target = enemy;
+            return true;
+        }
+
+        @Override
+        public void start() {
+            demon.setTarget(this.target);
+            super.start();
         }
     }
 

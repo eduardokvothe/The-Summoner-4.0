@@ -5,6 +5,8 @@ import com.thesummoner.client.ClientSummonerCache;
 import com.thesummoner.client.gui.SummonerGrimoireScreen;
 import com.thesummoner.client.gui.RuneWheelScreen;
 import com.thesummoner.client.renderer.DemonRenderer;
+import com.thesummoner.client.renderer.OrcRenderer;
+import com.thesummoner.entity.OrcEntity;
 import com.thesummoner.entity.SalamanderEntity;
 import com.thesummoner.client.renderer.LesserMiteRenderer;
 import com.thesummoner.network.RequestSyncProfilePayload;
@@ -55,6 +57,9 @@ public class TheSummonerClient implements ClientModInitializer {
         });
 
         registerRenderer(ModEntities.LESSER_MITE, LesserMiteRenderer::new);
+        registerRenderer(ModEntities.ORC_WARRIOR, context -> new OrcRenderer(context, OrcEntity.Kind.WARRIOR));
+        registerRenderer(ModEntities.ORC_ARCHER, context -> new OrcRenderer(context, OrcEntity.Kind.ARCHER));
+        registerRenderer(ModEntities.ORC_SHAMAN, context -> new OrcRenderer(context, OrcEntity.Kind.SHAMAN));
         registerRenderer(ModEntities.SALAMANDER, context -> new DemonRenderer(context, "salamander"));
         registerRenderer(ModEntities.IMP_DEMON, context -> new DemonRenderer(context, "salamander"));
 

@@ -119,6 +119,11 @@ public class OrcSummoningScrollItem extends Item {
             return InteractionResult.FAIL;
         }
 
+        if (target instanceof SalamanderEntity orcDemon && orcDemon.isOrcBound()) {
+            serverPlayer.sendSystemMessage(Component.literal("§cEste demônio está ligado a um Orc. O vínculo precisa ser rompido primeiro."));
+            return InteractionResult.FAIL;
+        }
+
         String species = wildDemon.getSpeciesId();
         var entry = DemonSpeciesRegistry.getById(species);
         if (entry == null) {

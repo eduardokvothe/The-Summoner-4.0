@@ -6,6 +6,7 @@ import com.thesummoner.entity.EtherDemonEntity;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import com.thesummoner.entity.LesserMiteEntity;
+import com.thesummoner.entity.OrcEntity;
 import com.thesummoner.entity.SalamanderEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -94,6 +95,32 @@ public class ModEntities {
         ether("phoenix", 0.9F, 1.3F);
     }
 
+    public static final EntityType<OrcEntity> ORC_WARRIOR = orc("orc_warrior");
+    public static final EntityType<OrcEntity> ORC_ARCHER = orc("orc_archer");
+    public static final EntityType<OrcEntity> ORC_SHAMAN = orc("orc_shaman");
+
+    private static EntityType<OrcEntity> orc(String name) {
+        Identifier id = Identifier.fromNamespaceAndPath(TheSummonerMod.MOD_ID, name);
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, id,
+                EntityType.Builder.<OrcEntity>of(OrcEntity::new, MobCategory.CREATURE)
+                        .sized(0.9F, 2.2F)
+                        .eyeHeight(1.95F)
+                        .build(key));
+    }
+
+    private static void registerOrc(EntityType<OrcEntity> type, OrcEntity.Kind kind, int weight) {
+        FabricDefaultAttributeRegistry.register(type, OrcEntity.createAttributes(kind));
+        SpawnPlacements.register(type, SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PathfinderMob::checkMobSpawnRules);
+        // Grupos de 1 a 3: sozinhos ou em bando.
+        BiomeModifications.addSpawn(
+                BiomeSelectors.tag(BiomeTags.IS_JUNGLE)
+                        .or(BiomeSelectors.tag(BiomeTags.IS_SAVANNA))
+                        .or(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.PLAINS)),
+                MobCategory.CREATURE, type, weight, 1, 3);
+    }
+
     private static void ether(String name, float width, float height) {
         Identifier id = Identifier.fromNamespaceAndPath(TheSummonerMod.MOD_ID, name);
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
@@ -105,6 +132,10 @@ public class ModEntities {
     }
 
     public static void registerEntities() {
+        registerOrc(ORC_WARRIOR, OrcEntity.Kind.WARRIOR, 5);
+        registerOrc(ORC_ARCHER, OrcEntity.Kind.ARCHER, 3);
+        registerOrc(ORC_SHAMAN, OrcEntity.Kind.SHAMAN, 2);
+
         ETHER_DEMONS.forEach((species, type) -> {
             FabricDefaultAttributeRegistry.register(type,
                     EtherDemonEntity.createAttributes(DemonSpeciesRegistry.getById(species).demonClass()));
