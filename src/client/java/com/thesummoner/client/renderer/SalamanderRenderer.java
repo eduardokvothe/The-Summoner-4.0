@@ -1,36 +1,34 @@
 package com.thesummoner.client.renderer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.thesummoner.TheSummonerMod;
+import com.thesummoner.client.model.SalamanderModel;
 import com.thesummoner.entity.SalamanderEntity;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class SalamanderRenderer extends HumanoidMobRenderer<SalamanderEntity, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
+public class SalamanderRenderer extends MobRenderer<SalamanderEntity, SalamanderRenderState, SalamanderModel> {
 
     private static final Identifier TEXTURE =
-            Identifier.fromNamespaceAndPath(TheSummonerMod.MOD_ID, "textures/entity/salamander.png");
+            Identifier.fromNamespaceAndPath("the_summoner", "textures/entity/salamander.png");
 
     public SalamanderRenderer(EntityRendererProvider.Context context) {
-        super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.28F);
+        super(context, new SalamanderModel(context.bakeLayer(SalamanderModel.LAYER_LOCATION)), 0.42F);
     }
 
     @Override
-    public HumanoidRenderState createRenderState() {
-        return new HumanoidRenderState();
+    public SalamanderRenderState createRenderState() {
+        return new SalamanderRenderState();
     }
 
     @Override
-    protected void scale(HumanoidRenderState state, PoseStack poseStack) {
-        poseStack.scale(0.45F, 0.45F, 0.45F);
+    public void extractRenderState(SalamanderEntity entity, SalamanderRenderState state, float partialTick) {
+        super.extractRenderState(entity, state, partialTick);
+        state.attackTime = entity.getAttackAnim(partialTick);
+        state.isFlaming = entity.isFlaming();
     }
 
     @Override
-    public Identifier getTextureLocation(HumanoidRenderState state) {
+    public Identifier getTextureLocation(SalamanderRenderState state) {
         return TEXTURE;
     }
 }
