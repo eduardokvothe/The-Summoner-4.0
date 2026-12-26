@@ -1,154 +1,78 @@
 package com.thesummoner.client.model;
 
-import net.minecraft.client.model.EntityModel;
+import com.thesummoner.client.renderer.DemonRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
 
-public class WillOTheWispModel extends EntityModel<LivingEntityRenderState> {
+public class WillOTheWispModel extends DemonModel {
 
-    private final ModelPart rootMover;
     private final ModelPart head;
-    private final ModelPart lanternHalo;
-    private final ModelPart segment1;
-    private final ModelPart segment2;
-    private final ModelPart tailTip;
+    private final ModelPart seg1;
+    private final ModelPart seg2;
+    private final ModelPart seg3;
+    private final ModelPart seg4;
+    private final ModelPart seg5;
+    private final ModelPart seg6;
 
     public WillOTheWispModel(ModelPart root) {
         super(root);
-        this.rootMover = root.getChild("root_mover");
-        this.head = this.rootMover.getChild("head");
-        this.lanternHalo = this.rootMover.getChild("lantern_halo");
-        this.segment1 = this.rootMover.getChild("segment_1");
-        this.segment2 = this.segment1.getChild("segment_2");
-        this.tailTip = this.segment2.getChild("tail_tip");
+        this.head = root.getChild("head");
+        this.seg1 = this.head.getChild("seg1");
+        this.seg2 = this.seg1.getChild("seg2");
+        this.seg3 = this.seg2.getChild("seg3");
+        this.seg4 = this.seg3.getChild("seg4");
+        this.seg5 = this.seg4.getChild("seg5");
+        this.seg6 = this.seg5.getChild("seg6");
     }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // Nó mestre flutuante para levitação suave do verme de Wyrdlight
-        PartDefinition mover = root.addOrReplaceChild(
-                "root_mover",
-                CubeListBuilder.create(),
-                PartPose.offset(0.0F, 15.0F, 0.0F)
-        );
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(28, 0).addBox(-1.500F, -1.500F, -3.000F, 3.000F, 3.000F, 3.000F)
+                .texOffs(48, 6).addBox(0.500F, 0.800F, -4.000F, 1.000F, 1.000F, 1.000F)
+                .texOffs(8, 7).addBox(-1.500F, 0.800F, -4.000F, 1.000F, 1.000F, 1.000F),
+                PartPose.offsetAndRotation(0.000F, 12.000F, -5.000F, 0.000F, 0.000F, 0.000F));
+        PartDefinition seg1 = head.addOrReplaceChild("seg1", CubeListBuilder.create()
+                .texOffs(52, 0).addBox(-1.000F, -1.000F, 0.000F, 2.000F, 2.000F, 3.000F),
+                PartPose.offsetAndRotation(0.000F, 0.000F, 0.000F, 0.000F, 0.000F, 0.000F));
+        PartDefinition seg2 = seg1.addOrReplaceChild("seg2", CubeListBuilder.create()
+                .texOffs(52, 5).addBox(-1.000F, -1.000F, 0.000F, 2.000F, 2.000F, 3.000F),
+                PartPose.offsetAndRotation(0.000F, 0.000F, 3.000F, -0.150F, 0.000F, 0.000F));
+        PartDefinition seg3 = seg2.addOrReplaceChild("seg3", CubeListBuilder.create()
+                .texOffs(28, 6).addBox(-1.000F, -1.000F, 0.000F, 2.000F, 2.000F, 3.000F)
+                .texOffs(0, 0).addBox(-2.000F, -2.000F, 0.000F, 4.000F, 4.000F, 3.000F),
+                PartPose.offsetAndRotation(0.000F, 0.000F, 3.000F, -0.300F, 0.000F, 0.000F));
+        PartDefinition seg4 = seg3.addOrReplaceChild("seg4", CubeListBuilder.create()
+                .texOffs(38, 6).addBox(-1.000F, -1.000F, 0.000F, 2.000F, 2.000F, 3.000F)
+                .texOffs(14, 0).addBox(-2.000F, -2.000F, 0.000F, 4.000F, 4.000F, 3.000F),
+                PartPose.offsetAndRotation(0.000F, 0.000F, 3.000F, -0.300F, 0.000F, 0.000F));
+        PartDefinition seg5 = seg4.addOrReplaceChild("seg5", CubeListBuilder.create()
+                .texOffs(40, 0).addBox(-1.500F, -1.500F, 0.000F, 3.000F, 3.000F, 3.000F),
+                PartPose.offsetAndRotation(0.000F, 0.000F, 3.000F, -0.250F, 0.000F, 0.000F));
+        PartDefinition seg6 = seg5.addOrReplaceChild("seg6", CubeListBuilder.create()
+                .texOffs(0, 7).addBox(-0.500F, -0.500F, 0.000F, 1.000F, 1.000F, 3.000F),
+                PartPose.offsetAndRotation(0.000F, 0.000F, 3.000F, -0.350F, 0.000F, 0.000F));
 
-        // Cabeça luminosa bulbosa + olhos abissais escuros + antenas etéreas
-        PartDefinition head = mover.addOrReplaceChild(
-                "head",
-                CubeListBuilder.create()
-                        .texOffs(0, 0)
-                        .addBox(-2.0F, -2.0F, -2.0F, 4.0F, 4.0F, 4.0F, CubeDeformation.NONE),
-                PartPose.offset(0.0F, 0.0F, -0.5F)
-        );
-
-        head.addOrReplaceChild(
-                "left_eye",
-                CubeListBuilder.create()
-                        .texOffs(17, 0)
-                        .addBox(0.5F, -0.6F, -2.2F, 1.0F, 1.0F, 1.0F, CubeDeformation.NONE),
-                PartPose.ZERO
-        );
-
-        head.addOrReplaceChild(
-                "right_eye",
-                CubeListBuilder.create()
-                        .texOffs(17, 0)
-                        .addBox(-1.5F, -0.6F, -2.2F, 1.0F, 1.0F, 1.0F, CubeDeformation.NONE),
-                PartPose.ZERO
-        );
-
-        head.addOrReplaceChild(
-                "left_feeler",
-                CubeListBuilder.create()
-                        .texOffs(22, 0)
-                        .addBox(-0.5F, -0.5F, -2.0F, 1.0F, 1.0F, 2.0F, CubeDeformation.NONE),
-                PartPose.offsetAndRotation(1.1F, -1.6F, -1.5F, -0.45F, -0.25F, 0.0F)
-        );
-
-        head.addOrReplaceChild(
-                "right_feeler",
-                CubeListBuilder.create()
-                        .texOffs(22, 0)
-                        .addBox(-0.5F, -0.5F, -2.0F, 1.0F, 1.0F, 2.0F, CubeDeformation.NONE),
-                PartPose.offsetAndRotation(-1.1F, -1.6F, -1.5F, -0.45F, 0.25F, 0.0F)
-        );
-
-        // Núcleo incandescente da Lanterna Etérea + auréola rotativa
-        mover.addOrReplaceChild(
-                "lantern_core",
-                CubeListBuilder.create()
-                        .texOffs(0, 9)
-                        .addBox(-1.5F, -1.5F, -1.5F, 3.0F, 3.0F, 3.0F, CubeDeformation.NONE),
-                PartPose.offset(0.0F, 2.8F, -0.2F)
-        );
-
-        mover.addOrReplaceChild(
-                "lantern_halo",
-                CubeListBuilder.create()
-                        .texOffs(13, 9)
-                        .addBox(-2.5F, -1.0F, -2.5F, 5.0F, 2.0F, 5.0F, CubeDeformation.NONE),
-                PartPose.offset(0.0F, 2.8F, -0.2F)
-        );
-
-        // Cauda vermiforme articulada em 3 segmentos serpenteantes
-        PartDefinition segment1 = mover.addOrReplaceChild(
-                "segment_1",
-                CubeListBuilder.create()
-                        .texOffs(0, 17)
-                        .addBox(-1.5F, 0.0F, -1.5F, 3.0F, 3.0F, 3.0F, CubeDeformation.NONE),
-                PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, 0.25F, 0.0F, 0.0F)
-        );
-
-        PartDefinition segment2 = segment1.addOrReplaceChild(
-                "segment_2",
-                CubeListBuilder.create()
-                        .texOffs(13, 17)
-                        .addBox(-1.0F, 0.0F, -1.5F, 2.0F, 3.0F, 3.0F, CubeDeformation.NONE),
-                PartPose.offsetAndRotation(0.0F, 2.6F, 0.3F, 0.35F, 0.0F, 0.0F)
-        );
-
-        segment2.addOrReplaceChild(
-                "tail_tip",
-                CubeListBuilder.create()
-                        .texOffs(24, 17)
-                        .addBox(-0.5F, 0.0F, -1.0F, 1.0F, 2.0F, 3.0F, CubeDeformation.NONE),
-                PartPose.offsetAndRotation(0.0F, 2.5F, 0.5F, 0.45F, 0.0F, 0.0F)
-        );
-
-        return LayerDefinition.create(mesh, 64, 32);
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     @Override
-    public void setupAnim(LivingEntityRenderState state) {
+    public void setupAnim(DemonRenderState state) {
         super.setupAnim(state);
-        float t = state.ageInTicks;
-
-        // Levitação etérea vertical
-        this.rootMover.y = 15.0F + Mth.sin(t * 0.14F) * 1.15F;
-
-        this.head.yRot = state.yRot * ((float) Math.PI / 180.0F) * 0.6F;
-        this.head.xRot = state.xRot * ((float) Math.PI / 180.0F) * 0.5F;
-
-        // Rotação lenta da aura de Wyrdlight ao redor do núcleo
-        this.lanternHalo.yRot = t * 0.08F;
-
-        // Ondulação serpenteante contínua do corpo de verme
-        this.segment1.zRot = Mth.sin(t * 0.22F) * 0.22F;
-        this.segment1.xRot = 0.25F + Mth.cos(t * 0.18F) * 0.14F;
-
-        this.segment2.zRot = Mth.sin(t * 0.22F - 0.9F) * 0.28F;
-        this.segment2.xRot = 0.35F + Mth.cos(t * 0.18F - 0.9F) * 0.18F;
-
-        this.tailTip.zRot = Mth.sin(t * 0.22F - 1.8F) * 0.35F;
-        this.tailTip.xRot = 0.45F + Mth.cos(t * 0.18F - 1.8F) * 0.22F;
+        float age = state.ageInTicks;
+        look(head, state, 0.6F);
+        head.y += Mth.sin(age * 0.12F) * 1.4F;
+        ModelPart[] chain = {seg1, seg2, seg3, seg4, seg5, seg6};
+        for (int i = 0; i < chain.length; i++) {
+            chain[i].yRot += Mth.sin(age * 0.3F - i * 0.9F) * 0.3F;
+            chain[i].xRot += Mth.cos(age * 0.15F - i * 0.9F) * 0.12F;
+        }
     }
 }

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.thesummoner.client.ClientSummonerCache;
 import com.thesummoner.client.gui.SummonerGrimoireScreen;
 import com.thesummoner.client.gui.RuneWheelScreen;
+import com.thesummoner.client.renderer.DemonRenderer;
 import com.thesummoner.client.renderer.EtherDemonRenderer;
 import com.thesummoner.entity.SalamanderEntity;
 import com.thesummoner.client.renderer.LesserMiteRenderer;
@@ -45,9 +46,9 @@ public class TheSummonerClient implements ClientModInitializer {
         ModEntities.ETHER_DEMONS.forEach((species, type) -> {
             String name = species.substring(species.indexOf(':') + 1);
             float size = type.getHeight() / 1.8F;
-            TheSummonerClient.<SalamanderEntity>registerRenderer(type, context -> new EtherDemonRenderer(context, name, size));
-            EntityModelLayerRegistry.registerModelLayer(SalamanderModel.LAYER_LOCATION, SalamanderModel::createBodyLayer);
-            EntityRenderers.register(ModEntities.SALAMANDER, SalamanderRenderer::new);
+            TheSummonerClient.<SalamanderEntity>registerRenderer(type, context -> DemonRenderer.has(name)
+                    ? new DemonRenderer(context, name)
+                    : new EtherDemonRenderer(context, name, size));
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {

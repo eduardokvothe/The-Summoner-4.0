@@ -40,23 +40,19 @@ public class ModEntities {
                     .build(LESSER_MITE_KEY)
     );
 
-    public static final ResourceKey<EntityType<?>> SALAMANDER_KEY = ResourceKey.create(
-            Registries.ENTITY_TYPE,
-            Identifier.fromNamespaceAndPath("the_summoner", "salamander")
-    );
+    public static final Identifier SALAMANDER_ID =
+            Identifier.fromNamespaceAndPath(TheSummonerMod.MOD_ID, "salamander");
+
+    public static final ResourceKey<EntityType<?>> SALAMANDER_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, SALAMANDER_ID);
 
     public static final EntityType<SalamanderEntity> SALAMANDER = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
-            SALAMANDER_KEY,
+            SALAMANDER_ID,
             EntityType.Builder.of(SalamanderEntity::new, MobCategory.CREATURE)
-                    .sized(0.75F, 0.55F)
-                    .eyeHeight(0.38F)
+                    .sized(0.55F, 0.65F)
                     .fireImmune()
                     .build(SALAMANDER_KEY)
-    );
-
-    public static void registerModEntities() {
-        FabricDefaultAttributeRegistry.register(SALAMANDER, SalamanderEntity.createAttributes());
     );
 
     public static final Identifier IMP_DEMON_ID =
@@ -77,15 +73,15 @@ public class ModEntities {
     public static final Map<String, EntityType<EtherDemonEntity>> ETHER_DEMONS = new LinkedHashMap<>();
 
     static {
-        ether("scarab_mite", 0.5F, 0.6F);
-        ether("damsel", 0.6F, 0.8F);
-        ether("pyrausta", 0.6F, 0.8F);
-        ether("will_o_the_wisp", 0.4F, 0.6F);
-        ether("lavellan", 0.5F, 0.6F);
-        ether("jackalope", 0.5F, 0.8F);
-        ether("kappa", 0.6F, 1.4F);
-        ether("baku", 0.8F, 1.1F);
-        ether("coatl", 0.7F, 1.2F);
+        ether("scarab_mite", 0.5F, 0.4F);
+        ether("damsel", 0.8F, 0.6F);
+        ether("pyrausta", 0.7F, 0.6F);
+        ether("will_o_the_wisp", 0.35F, 0.55F);
+        ether("lavellan", 0.55F, 0.5F);
+        ether("jackalope", 0.5F, 0.7F);
+        ether("kappa", 0.9F, 1.0F);
+        ether("baku", 0.9F, 0.9F);
+        ether("coatl", 1.1F, 0.9F);
         ether("enfield", 0.8F, 1.3F);
         ether("canid", 0.8F, 1.2F);
         ether("vulpid", 0.7F, 1.1F);
@@ -98,6 +94,7 @@ public class ModEntities {
         ETHER_DEMONS.put("the_summoner:" + name, Registry.register(BuiltInRegistries.ENTITY_TYPE, id,
                 EntityType.Builder.<EtherDemonEntity>of(EtherDemonEntity::new, MobCategory.CREATURE)
                         .sized(width, height)
+                        .eyeHeight(height * 0.75F)
                         .build(key)));
     }
 

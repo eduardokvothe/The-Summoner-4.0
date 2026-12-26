@@ -10,6 +10,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
@@ -20,12 +25,35 @@ public class EtherDemonEntity extends SalamanderEntity {
 
     public EtherDemonEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
+        if (isFlyer()) {
+            // Donzela e Fogo-Fatuo pairam; Escaravelho e Pyrausta pousam quando ficam parados.
+            boolean hovers = kind().equals("damsel") || kind().equals("will_o_the_wisp");
+            this.moveControl = new FlyingMoveControl(this, 20, hovers);
+        }
+    }
+
+    private boolean isFlyer() {
+        return switch (kind()) {
+            case "scarab_mite", "damsel", "pyrausta", "will_o_the_wisp" -> true;
+            default -> false;
+        };
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return isFlyer() ? new FlyingPathNavigation(this, level) : super.createNavigation(level);
+    }
+
+    @Override
+    protected Goal createStrollGoal() {
+        return isFlyer() ? new WaterAvoidingRandomFlyingGoal(this, 1.0D) : super.createStrollGoal();
     }
 
     public static AttributeSupplier.Builder createAttributes(int demonClass) {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 12.0D + demonClass * 8.0D)
                 .add(Attributes.MOVEMENT_SPEED, demonClass >= 5 ? 0.25D : 0.33D)
+                .add(Attributes.FLYING_SPEED, 0.45D)
                 .add(Attributes.ATTACK_DAMAGE, 2.0D + demonClass * 1.5D)
                 .add(Attributes.FOLLOW_RANGE, 24.0D);
     }
@@ -58,7 +86,14 @@ public class EtherDemonEntity extends SalamanderEntity {
     public void tick() {
         super.tick();
         String kind = kind();
-        if (kind.equals("damsel") || kind.equals("pyrausta") || kind.equals("will_o_the_wisp") || kind.equals("scarab_mite")) {
+        // Lebre-Galhada e Kappa andam aos saltos.
+        if ((kind.equals("jackalope") || kind.equals("kappa")) && !this.level().isClientSide()
+                && this.onGround() && !this.isInWater() && this.tickCount % 12 == 0
+                && this.getDeltaMovement().horizontalDistanceSqr() > 0.002D) {
+            this.getJumpControl().jump();
+        }
+        // Voadores e a Coatl (que plana) nao se machucam ao cair.
+        if (isFlyer() || kind.equals("coatl")) {
             this.resetFallDistance();
             if (!this.onGround() && this.getDeltaMovement().y < -0.06D) {
                 this.setDeltaMovement(this.getDeltaMovement().multiply(1.0D, 0.55D, 1.0D));
