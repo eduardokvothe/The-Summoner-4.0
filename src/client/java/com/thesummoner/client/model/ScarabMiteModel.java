@@ -48,7 +48,6 @@ public class ScarabMiteModel extends EntityModel<LivingEntityRenderState> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // Cabeça blindada + chifre dourado de escaravelho + olhos compostos + mandíbulas
         PartDefinition head = root.addOrReplaceChild(
                 "head",
                 CubeListBuilder.create()
@@ -105,7 +104,6 @@ public class ScarabMiteModel extends EntityModel<LivingEntityRenderState> {
                 PartPose.offsetAndRotation(-1.1F, 0.9F, -2.7F, 0.0F, -0.22F, 0.0F)
         );
 
-        // Protórax metálico azul royal
         root.addOrReplaceChild(
                 "thorax",
                 CubeListBuilder.create()
@@ -114,7 +112,6 @@ public class ScarabMiteModel extends EntityModel<LivingEntityRenderState> {
                 PartPose.offset(0.0F, 20.2F, -0.8F)
         );
 
-        // Abdômen interno luminoso + ferrão paralisante
         PartDefinition abdomen = root.addOrReplaceChild(
                 "abdomen",
                 CubeListBuilder.create()
@@ -131,7 +128,6 @@ public class ScarabMiteModel extends EntityModel<LivingEntityRenderState> {
                 PartPose.offsetAndRotation(0.0F, 0.1F, 4.8F, -0.15F, 0.0F, 0.0F)
         );
 
-        // Élitros articulados (abrem ao planar no ar)
         root.addOrReplaceChild(
                 "left_elytron",
                 CubeListBuilder.create()
@@ -148,7 +144,6 @@ public class ScarabMiteModel extends EntityModel<LivingEntityRenderState> {
                 PartPose.offset(-0.05F, 18.4F, 0.9F)
         );
 
-        // 6 patas articuladas de besouro
         CubeListBuilder leftLeg = CubeListBuilder.create()
                 .texOffs(26, 17)
                 .addBox(0.0F, -0.5F, -0.5F, 4.0F, 1.0F, 1.0F, CubeDeformation.NONE);
@@ -178,10 +173,8 @@ public class ScarabMiteModel extends EntityModel<LivingEntityRenderState> {
         this.leftMandible.yRot = 0.22F + pinch;
         this.rightMandible.yRot = -0.22F - pinch;
 
-        // Pulso do ferrão paralisante
         this.stinger.xRot = -0.15F + Mth.sin(state.ageInTicks * 0.2F) * 0.12F;
 
-        // Abertura dos élitros quando o escaravelho plana no ar
         float glideFactor = state.isOnGround ? 0.0F : 1.0F;
         float flutter = state.isOnGround ? 0.0F : Mth.sin(state.ageInTicks * 1.1F) * 0.08F;
         this.leftElytron.zRot = -0.55F * glideFactor - flutter;
@@ -189,7 +182,6 @@ public class ScarabMiteModel extends EntityModel<LivingEntityRenderState> {
         this.rightElytron.zRot = 0.55F * glideFactor + flutter;
         this.rightElytron.yRot = -0.28F * glideFactor;
 
-        // Marcha alternada em tripé de 6 patas
         float swingA = Mth.cos(state.walkAnimationPos * 1.5F) * 0.65F * state.walkAnimationSpeed;
         float swingB = Mth.cos(state.walkAnimationPos * 1.5F + (float) Math.PI) * 0.65F * state.walkAnimationSpeed;
 
