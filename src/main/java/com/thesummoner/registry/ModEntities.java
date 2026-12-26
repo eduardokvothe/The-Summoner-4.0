@@ -40,20 +40,23 @@ public class ModEntities {
                     .build(LESSER_MITE_KEY)
     );
 
-    public static final Identifier SALAMANDER_ID =
-            Identifier.fromNamespaceAndPath(TheSummonerMod.MOD_ID, "salamander");
-
-    public static final ResourceKey<EntityType<?>> SALAMANDER_KEY =
-            ResourceKey.create(Registries.ENTITY_TYPE, SALAMANDER_ID);
+    public static final ResourceKey<EntityType<?>> SALAMANDER_KEY = ResourceKey.create(
+            Registries.ENTITY_TYPE,
+            Identifier.fromNamespaceAndPath("the_summoner", "salamander")
+    );
 
     public static final EntityType<SalamanderEntity> SALAMANDER = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
-            SALAMANDER_ID,
+            SALAMANDER_KEY,
             EntityType.Builder.of(SalamanderEntity::new, MobCategory.CREATURE)
                     .sized(0.75F, 0.55F)
                     .eyeHeight(0.38F)
                     .fireImmune()
                     .build(SALAMANDER_KEY)
+    );
+
+    public static void registerModEntities() {
+        FabricDefaultAttributeRegistry.register(SALAMANDER, SalamanderEntity.createAttributes());
     );
 
     public static final Identifier IMP_DEMON_ID =
