@@ -50,7 +50,8 @@ public class ModEntities {
             BuiltInRegistries.ENTITY_TYPE,
             SALAMANDER_ID,
             EntityType.Builder.of(SalamanderEntity::new, MobCategory.CREATURE)
-                    .sized(0.55F, 0.65F)
+                    .sized(0.75F, 0.55F)
+                    .eyeHeight(0.38F)
                     .fireImmune()
                     .build(SALAMANDER_KEY)
     );
