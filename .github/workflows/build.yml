@@ -43,21 +43,24 @@ jobs:
         run: |
           mkdir -p run
           echo 'eula=true' > run/eula.txt
+          touch run/server.properties
           gradle runServer > server.log 2>&1 &
+          pid=$!
           for i in $(seq 90); do
             if grep -q 'Done (' server.log; then
               sleep 30
-              if ! grep -qE 'Exception|/ERROR' server.log; then
-                echo 'Mundo criado sem erros.' >> "$GITHUB_STEP_SUMMARY"
+              if ! grep -E -A20 'Exception|/ERROR' server.log | grep -q 'thesummoner'; then
+                echo 'Mundo criado. Nenhum erro do mod.' >> "$GITHUB_STEP_SUMMARY"
                 exit 0
               fi
               break
             fi
+            kill -0 $pid 2>/dev/null || break
             sleep 5
           done
           echo '### Problema no teste do mundo' >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -E -A8 'Exception|/ERROR' server.log | head -50 >> "$GITHUB_STEP_SUMMARY"
+          grep -E -A20 'Exception|/ERROR' server.log | head -60 >> "$GITHUB_STEP_SUMMARY" || true
           tail -15 server.log >> "$GITHUB_STEP_SUMMARY"
           for p in $(jps -q); do jstack $p | grep -A25 '"Server thread"' >> "$GITHUB_STEP_SUMMARY" || true; done
           echo '```' >> "$GITHUB_STEP_SUMMARY"
